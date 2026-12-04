@@ -1,0 +1,9 @@
+# UE authentication credentials
+conf_files/nrue.uicc.yaml
+conf_files/nrue.uicc.conf
+
+# Environment secrets
+.env
+
+# Temporary files
+*.log
