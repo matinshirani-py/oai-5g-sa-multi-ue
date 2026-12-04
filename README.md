@@ -1,60 +1,49 @@
 # 🚀 OAI 5G SA Multi-UE Testbed
+### 📡 Multi-User Equipment Deployment, Validation & Performance Evaluation using RFSimulator
 
-### 📡 Deployment, Validation & Performance Evaluation of a Three-UE 5G Standalone Network Using OpenAirInterface and RFSimulator
+<p align="center">
 
-\<p&#x20;
+  **A containerized 5G Standalone experimental environment powered by OpenAirInterface (OAI), Docker Compose, and RFSimulator.**
 
-align="center">
+  <br/>
 
-**A containerized and reproducible 5G Standalone experimental environment powered by OpenAirInterface (OAI), Docker Compose, and RFSimulator.**
+  ![5G](https://img.shields.io/badge/5G-Standalone-blue?style=for-the-badge)
+  ![OAI](https://img.shields.io/badge/OpenAirInterface-OAI-orange?style=for-the-badge)
+  ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+  ![RFSimulator](https://img.shields.io/badge/RF-RFSimulator-green?style=for-the-badge)
+  ![Status](https://img.shields.io/badge/Status-Validated-success?style=for-the-badge)
 
-\</p>
-
-\<p align="center">
-
-
-
-
-
-\
-
-
-\</p>
+</p>
 
 ---
 
-## 📖 Overview
+## 🌟 Overview
 
-This project provides a **multi-UE 5G Standalone (5G SA) testbed** based on the OpenAirInterface (OAI) platform and its software-based RFSimulator environment.
+This project implements and validates a **5G Standalone (5G SA) network supporting multiple User Equipments (UEs)** using the OpenAirInterface (OAI) platform and its RFSimulator environment.
 
-The experimental setup integrates a complete 5G Core Network, an OAI gNB, and three independently running NR User Equipment instances. Docker Compose orchestrates the network components and provides a convenient deployment workflow.
+The testbed integrates a complete 5G Core Network, an OAI gNB, and three independently running UE instances. Docker Compose is used to orchestrate the network components and simplify deployment and execution.
 
-The testbed was successfully deployed and evaluated to verify UE synchronization, RRC connectivity, PDU session establishment, IP allocation, inter-UE communication, and user-plane throughput.
+🎯 **Project Objectives**
 
-### 🎯 Project Objectives
-
-- 🧠 Deploy a complete OAI 5G Core Network.
-- 📡 Configure and launch an OAI gNB using RFSimulator.
-- 📱 Connect three independent NR UE instances.
-- 🔄 Validate UE synchronization and RRC connectivity.
+- 🧠 Deploy a complete 5G Core Network.
+- 📡 Launch an OAI gNB using RFSimulator.
+- 📱 Connect three independent UE instances.
+- 🔄 Validate synchronization and RRC connectivity.
 - 🌐 Verify PDU session establishment and IP allocation.
 - 🔗 Evaluate UE-to-UE connectivity.
-- 📊 Measure user-plane throughput using `iperf3`.
-- 🔬 Establish a foundation for further 5G and O-RAN experimentation.
+- 📊 Measure user-plane throughput using iperf3.
 
 ---
 
 ## 🏗️ System Architecture
 
-The testbed consists of three logical layers:
+The experimental environment consists of three main layers:
 
-| Layer                   | Components                   | Main Responsibilities                                                    |
-| ----------------------- | ---------------------------- | ------------------------------------------------------------------------ |
-| 🧠 5G Core Network      | MySQL, AMF, SMF, UPF, EXT-DN | Authentication, mobility, session management and user-plane connectivity |
-| 📡 Radio Access Network | OAI gNB, RFSimulator         | NR access and simulated radio communication                              |
-| 📱 User Equipment       | UE1, UE2, UE3                | Network registration, PDU sessions and user-plane traffic                |
+- 🧠 **5G Core Network:** Authentication, mobility management, session management, and user-plane connectivity.
+- 📡 **Radio Access Network:** OAI gNB connected to the core through N2 and N3 interfaces.
+- 📱 **User Equipment:** Three independent OAI NR UE instances communicating through RFSimulator.
 
-### 🧩 Network Architecture Diagram
+### 🧩 Architecture Diagram
 
 ```mermaid
 flowchart TB
@@ -64,7 +53,6 @@ flowchart TB
         SMF["SMF"]
         UPF["UPF"]
         DN["External Data Network"]
-
         MYSQL --- AMF
         AMF --- SMF
         SMF --- UPF
@@ -85,7 +73,6 @@ flowchart TB
 
     AMF <-->|N2 / NGAP| GNB
     UPF <-->|N3 / GTP-U| GNB
-
     RF <-->|Simulated RF| UE1
     RF <-->|Simulated RF| UE2
     RF <-->|Simulated RF| UE3
@@ -93,168 +80,103 @@ flowchart TB
 
 ### 🔧 Network Components
 
-| Component      | Description                             |
-| -------------- | --------------------------------------- |
-| 🗄️ MySQL      | Subscriber database                     |
-| 🧠 AMF         | Access and Mobility Management Function |
-| 🔄 SMF         | Session Management Function             |
-| 🌐 UPF         | User Plane Function                     |
-| 🌍 EXT-DN      | External Data Network                   |
-| 📡 OAI gNB     | 5G New Radio Base Station               |
-| 📶 RFSimulator | Software-based radio channel simulation |
-| 📱 UE1–UE3     | Independent NR User Equipment instances |
+| Component | Function |
+|---|---|
+| 🗄️ MySQL | Subscriber database |
+| 🧠 AMF | Access and Mobility Management |
+| 🔄 SMF | Session Management |
+| 🌐 UPF | User Plane |
+| 🌍 EXT-DN | External Data Network |
+| 📡 gNB | 5G New Radio Base Station |
+| 📶 RFSimulator | Software-based radio environment |
+| 📱 UE1–UE3 | Independent NR User Equipment instances |
 
 ---
 
 ## 🛠️ Experimental Environment
 
-The original testbed was deployed and validated using the following environment.
-
-| Parameter          | Configuration    |
-| ------------------ | ---------------- |
-| Operating System   | Ubuntu 24.04 LTS |
-| Container Platform | Docker Engine    |
-| Orchestration      | Docker Compose   |
-| RAN Platform       | OpenAirInterface |
-| Core Network       | OAI 5G Core      |
-| Radio Environment  | RFSimulator      |
-| Deployment Mode    | 5G Standalone    |
-| Number of UEs      | 3                |
+| Parameter | Configuration |
+|---|---|
+| 💻 Operating System | Ubuntu 24.04 LTS |
+| 🐳 Container Platform | Docker |
+| ⚙️ Orchestration | Docker Compose |
+| 📡 RAN Platform | OpenAirInterface |
+| 📶 Radio Environment | RFSimulator |
+| 🧠 Core Network | OAI 5G Core |
+| 📶 Deployment Type | 5G Standalone |
+| 📱 Number of UEs | 3 |
 
 ### 🌐 UE IP Address Allocation
 
-| UE     | Container            | IP Address |
-| ------ | -------------------- | ---------- |
-| 📱 UE1 | `rfsim5g-oai-nr-ue`  | `12.1.1.3` |
+| UE | Container | IP Address |
+|---|---|---|
+| 📱 UE1 | `rfsim5g-oai-nr-ue` | `12.1.1.3` |
 | 📱 UE2 | `rfsim5g-oai-nr-ue2` | `12.1.1.2` |
 | 📱 UE3 | `rfsim5g-oai-nr-ue3` | `12.1.1.4` |
 
 ---
 
-# ⚙️ Deployment & Execution Guide
+# ⚙️ Deployment & Execution
 
-This section describes the deployment workflow for the three-UE test scenario.
+## 📋 Prerequisites
 
-## 📋 1. Prerequisites
+- Ubuntu 24.04 LTS
+- Docker Engine
+- Docker Compose
+- OpenAirInterface repository
+- Required OAI Docker images
+- RFSimulator Compose configuration
 
-Before starting the deployment, ensure that the following requirements are available:
+## 🚀 1. Navigate to the Project Directory
 
-- Ubuntu 24.04 LTS (recommended).
-- Docker Engine.
-- Docker Compose V2.
-- Access to the required OAI Docker images.
-- A compatible OAI RFSimulator configuration.
-- Valid UE configuration files.
+```bash
+cd ~/openairinterface5g/ci-scripts/yaml_files/5g_rfsimulator
+```
 
-Verify the Docker installation:
+## 🐳 2. Verify Docker Environment
 
 ```bash
 docker --version
 docker compose version
 ```
 
-## 📥 2. Clone the Repository
-
-Clone the project repository from the university GitLab server:
-
-```bash
-git clone <GITLAB_PROJECT_URL>
-```
-
-Navigate to the cloned project directory:
-
-```bash
-cd oai-5g-sa-multi-ue
-```
-
-> **Important:** The UE authentication configuration files are intentionally excluded from version control because they may contain sensitive subscriber credentials. Before deployment, the required local UE configuration files must be prepared at the paths referenced by `docker-compose.yaml`. Do not upload real authentication keys to the repository.
-
-## 📂 3. Verify Project Files
-
-The project directory contains the deployment configuration, supporting files, and execution documentation.
-
-```text
-oai-5g-sa-multi-ue/
-│
-├── README.md
-├── docker-compose.yaml
-├── mini_nonrf_config.yaml
-├── oai_db.sql
-├── mysql-healthcheck.sh
-├── .gitignore
-│
-├── conf_files/
-│   ├── gnb.sa.band78.106prb.rfsim.yaml
-│   ├── nrue.uicc.yaml
-│   └── nrue.uicc.conf
-│
-└── docs/
-    └── Multi_UE.pdf
-```
-
-The two UE configuration files shown above are local runtime files and are not distributed in the repository.
-
-## 🧠 4. Start the 5G Core Network
-
-Start the required Core Network services:
+## 🧠 3. Start the 5G Core Network
 
 ```bash
 docker compose up -d mysql oai-amf oai-smf oai-upf oai-ext-dn
 ```
 
-Check the container status:
+## 💚 4. Verify Core Network Health
 
 ```bash
 docker compose ps
 ```
 
-Inspect the Core Network logs if necessary:
-
-```bash
-docker compose logs --tail=50 oai-amf
-docker compose logs --tail=50 oai-smf
-docker compose logs --tail=50 oai-upf
-```
-
 ## 📡 5. Start the OAI gNB
-
-After the Core Network services have started, launch the gNB:
 
 ```bash
 docker compose up -d oai-gnb
 ```
 
-Inspect the gNB logs:
-
-```bash
-docker compose logs --tail=50 oai-gnb
-```
-
 ## 📱 6. Launch Three UE Instances
-
-Start the three configured UE services:
 
 ```bash
 docker compose up -d oai-nr-ue oai-nr-ue2 oai-nr-ue3
 ```
 
-Verify the deployment:
+## 🔍 7. Verify Deployment Status
 
 ```bash
 docker compose ps
 ```
 
-**Expected deployment:** Nine containers corresponding to the five Core Network services, one gNB, and three UE instances.
+Expected result: all nine containers should be running.
 
 ---
 
 # 🧪 Validation & Testing
 
-The following procedures were used to validate the experimental environment.
-
-## 🔄 7. UE Synchronization and RRC Connectivity
-
-Inspect the logs of each UE:
+## 🔄 8. UE Synchronization and RRC Connectivity
 
 ```bash
 docker compose logs --tail=15 oai-nr-ue
@@ -262,84 +184,55 @@ docker compose logs --tail=15 oai-nr-ue2
 docker compose logs --tail=15 oai-nr-ue3
 ```
 
-The successful experimental run showed that all three UEs reached:
-
-```text
-NR_RRC_CONNECTED
-```
-
 ### 📊 Radio Performance Summary
 
-| UE  | RNTI   | SINR    | RSRP    | HARQ Errors |
-| --- | ------ | ------- | ------- | ----------- |
-| UE1 | `f537` | 44.1 dB | -41 dBm | 0           |
-| UE2 | `8969` | 45.1 dB | -41 dBm | 0           |
-| UE3 | `1626` | 46.3 dB | -41 dBm | 0           |
+| UE | RNTI | SINR | RSRP | HARQ Errors |
+|---|---:|---:|---:|---:|
+| UE1 | f537 | 44.1 dB | -41 dBm | 0 |
+| UE2 | 8969 | 45.1 dB | -41 dBm | 0 |
+| UE3 | 1626 | 46.3 dB | -41 dBm | 0 |
 
-✅ All three UEs successfully reached the RRC CONNECTED state during the recorded experiment.
+✅ All three UEs successfully reached `NR_RRC_CONNECTED`.
 
-## 🌐 8. Verify PDU Sessions and IP Allocation
-
-Inspect the UE tunnel interfaces:
+## 🌐 9. Verify PDU Sessions and IP Allocation
 
 ```bash
 docker exec -it rfsim5g-oai-nr-ue ip a show oaitun_ue1
-
 docker exec -it rfsim5g-oai-nr-ue2 ip a show oaitun_ue1
-
 docker exec -it rfsim5g-oai-nr-ue3 ip a show oaitun_ue1
 ```
 
-Verify that the expected UE IP addresses have been assigned.
-
-## 🔗 9. UE-to-UE Connectivity Testing
-
-Test connectivity between independent UE instances.
-
-**UE1 → UE2**
+## 🔗 10. UE-to-UE Connectivity Testing
 
 ```bash
 docker exec -it rfsim5g-oai-nr-ue ping -c 3 12.1.1.2
-```
-
-**UE3 → UE1**
-
-```bash
 docker exec -it rfsim5g-oai-nr-ue3 ping -c 3 12.1.1.3
 ```
 
-### ✅ Recorded Connectivity Results
+### ✅ Connectivity Test Results
 
 | Source | Destination | Packet Loss |
-| ------ | ----------- | ----------- |
-| UE1    | UE2         | 0%          |
-| UE1    | UE3         | 0%          |
-| UE2    | UE1         | 0%          |
-| UE2    | UE3         | 0%          |
-| UE3    | UE1         | 0%          |
-| UE3    | UE2         | 0%          |
-
-The recorded tests demonstrated successful bidirectional IP connectivity between the three UE instances.
+|---|---|---:|
+| UE1 | UE2 | 0% |
+| UE1 | UE3 | 0% |
+| UE2 | UE1 | 0% |
+| UE2 | UE3 | 0% |
+| UE3 | UE1 | 0% |
+| UE3 | UE2 | 0% |
 
 ---
 
 # 📊 Performance Evaluation
 
-## 🚦 10. Throughput Measurement Using iperf3
+## 🚦 11. Throughput Measurement Using iperf3
 
-The user-plane performance was evaluated using `iperf3`.
-
-### 🖥️ Configure UE2 as the iperf3 Server
-
-Run the following command:
+### 🖥️ Configure UE2 as the Server
 
 ```bash
 docker exec -it rfsim5g-oai-nr-ue2 iperf3 -s
 ```
 
 ### 📤 UE1 → UE2
-
-In another terminal:
 
 ```bash
 docker exec -it rfsim5g-oai-nr-ue iperf3 -c 12.1.1.2 -t 20 -P 2
@@ -351,45 +244,34 @@ docker exec -it rfsim5g-oai-nr-ue iperf3 -c 12.1.1.2 -t 20 -P 2
 docker exec -it rfsim5g-oai-nr-ue3 iperf3 -c 12.1.1.2 -t 20 -P 2
 ```
 
-### 📈 Recorded Throughput Results
+### 📈 Measured Throughput
 
-| Traffic Direction | Sender Throughput | Receiver Throughput |
-| ----------------- | ----------------: | ------------------: |
-| UE1 → UE2         |       33.6 Mbit/s |         31.3 Mbit/s |
-| UE3 → UE2         |       35.0 Mbit/s |         32.0 Mbit/s |
+| Traffic Direction | Sender | Receiver |
+|---|---:|---:|
+| UE1 → UE2 | 33.6 Mbit/s | 31.3 Mbit/s |
+| UE3 → UE2 | 35.0 Mbit/s | 32.0 Mbit/s |
 
-📌 These measurements demonstrate successful user-plane data transfer between independent UE instances under the recorded experimental conditions.
+📌 The reported measurements demonstrate successful user-plane data transfer between independent UE instances.
 
 ---
 
 ## 🩺 Troubleshooting
 
-| Issue                         | Recommended Action                                   |
-| ----------------------------- | ---------------------------------------------------- |
-| 🐳 Docker daemon unavailable  | Check Docker service status                          |
-| ⚠️ Container unhealthy        | Inspect the relevant container logs                  |
-| 📡 UE synchronization failure | Check gNB and UE configurations and logs             |
-| 🌐 PDU session failure        | Verify AMF, SMF, UPF and subscriber configuration    |
-| 🔗 Ping failure               | Check UE tunnel interfaces, IP addresses and routing |
-| 🚦 iperf3 connection failure  | Verify server availability and UE connectivity       |
-| 📂 Missing configuration file | Verify the local file paths referenced by Compose    |
-
-Useful diagnostic commands:
-
-```bash
-docker compose ps
-docker compose logs --tail=100
-docker compose config
-```
+| Issue | Recommended Action |
+|---|---|
+| 🐳 Docker daemon unavailable | Check Docker service |
+| ⚠️ Container unhealthy | Inspect container logs |
+| 📡 UE synchronization failure | Check gNB and UE logs |
+| 🌐 PDU session failure | Verify Core Network services |
+| 🔗 Ping failure | Check tunnel interfaces and IP addresses |
+| 🚦 iperf3 server busy | Ensure server availability |
 
 ---
 
 ## 🔁 Quick Restart After Reboot
 
-Once the Docker environment and local configuration files are prepared, the following commands can be used to restart the testbed:
-
 ```bash
-cd ~/oai-5g-sa-multi-ue
+cd ~/openairinterface5g/ci-scripts/yaml_files/5g_rfsimulator
 
 docker compose up -d mysql oai-amf oai-smf oai-upf oai-ext-dn
 
@@ -404,33 +286,29 @@ docker compose up -d oai-nr-ue oai-nr-ue2 oai-nr-ue3
 docker compose ps
 ```
 
-> The delays are intended to give the preceding services time to initialize. Depending on the host system, additional startup time may be required.
-
 ---
 
 # 🏆 Final Validation Summary
 
-The three-UE experimental scenario was successfully deployed and validated.
-
-| Validation Item          | Recorded Result |
-| ------------------------ | --------------- |
-| 🧠 5G Core Network       | Healthy         |
-| 📡 OAI gNB               | Running         |
-| 📶 RFSimulator           | Operational     |
-| 📱 Connected UEs         | 3               |
-| 🔄 RRC Connectivity      | CONNECTED       |
-| 🌐 PDU Sessions          | Successful      |
-| 🔗 UE-to-UE Connectivity | 0% packet loss  |
-| 📊 UE1 → UE2 Throughput  | 31.3 Mbit/s     |
-| 📊 UE3 → UE2 Throughput  | 32.0 Mbit/s     |
+| Validation Item | Result |
+|---|---|
+| 🧠 5G Core | Healthy |
+| 📡 OAI gNB | Running |
+| 📶 RFSimulator | Running |
+| 📱 Connected UEs | 3 |
+| 🔄 RRC Connectivity | CONNECTED |
+| 🌐 PDU Sessions | Successful |
+| 🔗 UE-to-UE Connectivity | 0% Packet Loss |
+| 📊 UE1 → UE2 | 31.3 Mbit/s |
+| 📊 UE3 → UE2 | 32.0 Mbit/s |
 
 ## 🎯 Conclusion
 
-A functional **three-UE 5G Standalone testbed** was successfully deployed and evaluated using OpenAirInterface, Docker Compose, and RFSimulator.
+A functional **three-UE 5G Standalone testbed** was successfully deployed and validated using OpenAirInterface and RFSimulator.
 
-The experimental results confirmed successful UE synchronization, RRC connectivity, PDU session establishment, IP address allocation, and end-to-end user-plane communication.
+The experimental results confirm successful UE synchronization, RRC connectivity, PDU session establishment, IP allocation, and end-to-end user-plane communication.
 
-This testbed provides a reproducible starting point for further research and experimentation in:
+The environment establishes a reproducible foundation for further research and experimentation in:
 
 - 📡 5G NR and Radio Access Networks.
 - 📊 Multi-UE performance evaluation.
@@ -440,31 +318,26 @@ This testbed provides a reproducible starting point for further research and exp
 
 ---
 
-## 📚 Documentation
-
-The detailed execution guide, configuration notes, and experimental procedures are available in the `docs/` directory.
-
-📄 [**Multi-UE Execution Guide**](docs/Multi_UE.pdf)
-
----
-
 ## 👨‍💻 Author & Project Information
 
-| Field               | Information                                          |
-| ------------------- | ---------------------------------------------------- |
-| Author              | **Matin Shirani Zadeh**                              |
-| Project             | OAI 5G SA Multi-UE Testbed                           |
-| Technologies        | OpenAirInterface, 5G SA, Docker Compose, RFSimulator |
-| Version             | 1.0                                                  |
-| Experimental Status | Validated                                            |
-| Documentation       | Summer 2026                                          |
+**Author:** Matin Shirani Zadeh
+
+**Project:** OAI 5G SA Multi-UE Testbed
+
+**Technologies:** OpenAirInterface · 5G SA · Docker Compose · RFSimulator
+
+**Version:** 1.0
+
+**Status:** Validated
+
+**Documentation:** Summer 2026
 
 ---
 
-\<p align="center">
+<p align="center">
 
-🚀 **5G SA · OAI · Multi-UE · RFSimulator · O-RAN**
+  🚀 **5G SA | OAI | Multi-UE | RFSimulator | O-RAN**
 
-*Building a foundation for reproducible 5G research and experimentation.*
+  *Building a foundation for reproducible 5G research and experimentation.*
 
-\</p>
+</p>
